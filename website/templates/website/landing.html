@@ -1,0 +1,135 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Home - Greenvill Outdoors{% endblock %}
+
+{% block description %}Discover Greenvill Outdoors - Your premier destination for outdoor sports and events. Book our
+football turf, swimming pool, natural field, and party areas.{% endblock %}
+
+{% block content %}
+
+<!-- ========================================
+     HERO SECTION
+     ======================================== -->
+<section class="hero"
+    style="background-image: url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1920');">
+    <div class="hero-content">
+        <h1 class="hero-title animate-fade-in-up">
+            Welcome to Greenvill Outdoors
+        </h1>
+        <p class="hero-subtitle animate-fade-in-up-delay-1">
+            Experience nature's finest outdoor facilities for sports, events, and celebrations
+        </p>
+        <div class="hero-cta animate-fade-in-up-delay-2">
+            <a href="#facilities" class="btn btn-primary btn-lg">Explore Facilities</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'bookings:hourly_booking' %}" class="btn btn-outline btn-lg">Book Now</a>
+            {% else %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-outline btn-lg">Book Now</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     FACILITIES SHOWCASE
+     ======================================== -->
+<section class="section" id="facilities">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Premium Facilities</h2>
+            <p class="section-subtitle">
+                Choose from our world-class outdoor venues designed for sports, events, and unforgettable experiences
+            </p>
+        </div>
+
+        <div class="facility-grid animate-stagger">
+            <!-- Natural Field Card -->
+            <article class="facility-card">
+                <img src="https://images.unsplash.com/photo-1459865264687-595d652de67e?q=80&w=800"
+                    alt="Natural Field - Perfect for weddings and large events" class="facility-card-image">
+                <div class="facility-card-content">
+                    <h3 class="facility-card-title">Natural Field</h3>
+                    <p class="facility-card-description">
+                        Sprawling green field perfect for weddings, corporate events, and large gatherings. Surrounded
+                        by natural beauty.
+                    </p>
+                    <div class="facility-card-meta">
+                        <span class="facility-price">Custom Pricing</span>
+                        <span class="facility-capacity">500+ Guests</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artificial Football Turf Card -->
+            <article class="facility-card">
+                <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?q=80&w=800"
+                    alt="Artificial Football Turf - Professional grade playing surface" class="facility-card-image">
+                <div class="facility-card-content">
+                    <h3 class="facility-card-title">Football Turf</h3>
+                    <p class="facility-card-description">
+                        Professional-grade artificial turf for 5-a-side and 7-a-side matches. Available for hourly
+                        bookings.
+                    </p>
+                    <div class="facility-card-meta">
+                        <span class="facility-price">৳2,000/hr</span>
+                        <span class="facility-capacity">14 Players</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Swimming Pool Card -->
+            <article class="facility-card">
+                <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=800"
+                    alt="Swimming Pool - Crystal clear outdoor pool" class="facility-card-image">
+                <div class="facility-card-content">
+                    <h3 class="facility-card-title">Swimming Pool</h3>
+                    <p class="facility-card-description">
+                        Crystal-clear outdoor pool with changing facilities. Perfect for family fun and pool parties.
+                    </p>
+                    <div class="facility-card-meta">
+                        <span class="facility-price">৳1,500/hr</span>
+                        <span class="facility-capacity">30 People</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Party Shades Card -->
+            <article class="facility-card">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=800"
+                    alt="Party Shades - Covered outdoor party area" class="facility-card-image">
+                <div class="facility-card-content">
+                    <h3 class="facility-card-title">Party Shades</h3>
+                    <p class="facility-card-description">
+                        Covered outdoor area ideal for birthday parties, BBQs, and intimate celebrations.
+                    </p>
+                    <div class="facility-card-meta">
+                        <span class="facility-price">Custom Pricing</span>
+                        <span class="facility-capacity">50 Guests</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     CALL TO ACTION
+     ======================================== -->
+<section class="section-sm" style="background-color: var(--color-primary); color: var(--color-surface);">
+    <div class="container text-center">
+        <h2 style="color: var(--color-surface); margin-bottom: var(--space-4);">
+            Ready to Book Your Experience?
+        </h2>
+        <p style="color: rgba(255, 255, 255, 0.9); font-size: var(--font-size-lg); margin-bottom: var(--space-6);">
+            Get in touch with us today to reserve your preferred facility
+        </p>
+        {% if user.is_authenticated %}
+        <a href="{% url 'bookings:hourly_booking' %}" class="btn btn-secondary btn-lg">Start Booking</a>
+        {% else %}
+        <a href="{% url 'accounts:register' %}" class="btn btn-secondary btn-lg">Get Started</a>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

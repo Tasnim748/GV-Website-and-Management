@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>{% block title %}Greenvill Outdoors - Premium Outdoor Venue{% endblock %}</title>
+    <meta name="description" content="{% block description %}Experience nature's finest at Greenvill Outdoors. Book our football turf, swimming pool, natural field, and party areas for your events.{% endblock %}">
+    <meta name="keywords" content="outdoor venue, football turf, swimming pool, event space, party area, natural field, sports facility">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files - Order matters! -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'website/css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/animations.css' %}">
+    
+    <!-- HTMX for dynamic interactions -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    {% block content %}
+    <!-- Page content goes here -->
+    {% endblock %}
+    
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

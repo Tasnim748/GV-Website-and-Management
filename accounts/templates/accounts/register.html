@@ -1,0 +1,138 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Register - Greenvill Outdoors{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container container-sm">
+        <div class="card" style="max-width: 500px; margin: 0 auto;">
+            <div class="card-body">
+                <h1 class="text-center" style="color: var(--color-primary); margin-bottom: var(--space-2);">
+                    Create Account
+                </h1>
+                <p class="text-center" style="color: var(--color-text-light); margin-bottom: var(--space-8);">
+                    Join Greenvill Outdoors to start booking
+                </p>
+
+                <!-- Display Messages -->
+                {% if messages %}
+                <div style="margin-bottom: var(--space-6);">
+                    {% for message in messages %}
+                    <div
+                        style="padding: var(--space-4); margin-bottom: var(--space-3); border-radius: var(--radius-md); 
+                                {% if message.tags == 'success' %}background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;{% endif %}
+                                {% if message.tags == 'error' %}background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;{% endif %}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- Phone Number -->
+                    <div style="margin-bottom: var(--space-5);">
+                        <label for="{{ form.phone_number.id_for_label }}"
+                            style="display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); color: var(--color-text);">
+                            Phone Number <span style="color: var(--color-error);">*</span>
+                        </label>
+                        {{ form.phone_number }}
+                        {% if form.phone_number.help_text %}
+                        <small style="color: var(--color-text-light); font-size: var(--font-size-sm);">
+                            {{ form.phone_number.help_text }}
+                        </small>
+                        {% endif %}
+                    </div>
+
+                    <!-- First Name -->
+                    <div style="margin-bottom: var(--space-5);">
+                        <label for="{{ form.first_name.id_for_label }}"
+                            style="display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); color: var(--color-text);">
+                            First Name <span style="color: var(--color-error);">*</span>
+                        </label>
+                        {{ form.first_name }}
+                    </div>
+
+                    <!-- Last Name -->
+                    <div style="margin-bottom: var(--space-5);">
+                        <label for="{{ form.last_name.id_for_label }}"
+                            style="display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); color: var(--color-text);">
+                            Last Name <span style="color: var(--color-error);">*</span>
+                        </label>
+                        {{ form.last_name }}
+                    </div>
+
+                    <!-- Email (Optional) -->
+                    <div style="margin-bottom: var(--space-5);">
+                        <label for="{{ form.email.id_for_label }}"
+                            style="display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); color: var(--color-text);">
+                            Email (Optional)
+                        </label>
+                        {{ form.email }}
+                    </div>
+
+                    <!-- Password -->
+                    <div style="margin-bottom: var(--space-5);">
+                        <label for="{{ form.password1.id_for_label }}"
+                            style="display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); color: var(--color-text);">
+                            Password <span style="color: var(--color-error);">*</span>
+                        </label>
+                        {{ form.password1 }}
+                        {% if form.password1.help_text %}
+                        <small style="color: var(--color-text-light); font-size: var(--font-size-sm);">
+                            {{ form.password1.help_text }}
+                        </small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div style="margin-bottom: var(--space-8);">
+                        <label for="{{ form.password2.id_for_label }}"
+                            style="display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); color: var(--color-text);">
+                            Confirm Password <span style="color: var(--color-error);">*</span>
+                        </label>
+                        {{ form.password2 }}
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        Create Account
+                    </button>
+                </form>
+
+                <!-- Login Link -->
+                <div style="margin-top: var(--space-6); text-align: center;">
+                    <p style="color: var(--color-text-light); font-size: var(--font-size-sm);">
+                        Already have an account?
+                        <a href="{% url 'accounts:login' %}"
+                            style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">
+                            Login here
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .form-input {
+        width: 100%;
+        padding: var(--space-3);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-base);
+        transition: border-color var(--duration-fast) var(--ease-out);
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.1);
+    }
+</style>
+
+{% endblock %}

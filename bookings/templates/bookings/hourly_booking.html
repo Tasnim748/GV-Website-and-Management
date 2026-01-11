@@ -1,0 +1,87 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Book Hourly Facility - Greenvill Outdoors{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container container-md">
+        <div class="section-header">
+            <h1 class="section-title">Book Hourly Facility</h1>
+            <p class="section-subtitle">
+                Select your preferred facility, date, and time slot for instant booking
+            </p>
+        </div>
+
+        <!-- Display Messages -->
+        {% if messages %}
+        <div style="margin-bottom: var(--space-6);">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}"
+                style="padding: var(--space-4); margin-bottom: var(--space-3); border-radius: var(--radius-md); 
+                        {% if message.tags == 'success' %}background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;{% endif %}
+                        {% if message.tags == 'error' %}background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div class="card-body">
+                <form method="post" id="booking-form">
+                    {% csrf_token %}
+
+                    <!-- Facility Selection -->
+                    <div style="margin-bottom: var(--space-6);">
+                        <label for="facility_id"
+                            style="display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); color: var(--color-text);">
+                            Select Facility
+                        </label>
+                        <select name="facility_id" id="facility_id" required
+                            hx-get="{% url 'bookings:available_slots' %}" hx-trigger="change"
+                            hx-target="#slots-container" hx-include="[name='date']"
+                            style="width: 100%; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base);">
+                            <option value="">-- Choose a facility --</option>
+                            {% for facility in facilities %}
+                            <option value="{{ facility.id }}">
+                                {{ facility.name }} - ৳{{ facility.hourly_rate }}/hour ({{ facility.capacity }} people)
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Date Selection -->
+                    <div style="margin-bottom: var(--space-6);">
+                        <label for="date"
+                            style="display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); color: var(--color-text);">
+                            Select Date
+                        </label>
+                        <input type="date" name="date" id="date" required min="{{ today|date:'Y-m-d' }}"
+                            hx-get="{% url 'bookings:available_slots' %}" hx-trigger="change"
+                            hx-target="#slots-container" hx-include="[name='facility_id']"
+                            style="width: 100%; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base);">
+                    </div>
+
+                    <!-- Available Slots (Loaded via HTMX) -->
+                    <div id="slots-container">
+                        <p class="text-center" style="color: var(--color-text-light); padding: var(--space-8);">
+                            Please select a facility and date to view available time slots.
+                        </p>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div style="margin-top: var(--space-8); text-align: center; color: var(--color-text-light);">
+            <p style="font-size: var(--font-size-sm);">
+                ℹ️ Each booking is for 1 hour. Payment can be made at the venue.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
